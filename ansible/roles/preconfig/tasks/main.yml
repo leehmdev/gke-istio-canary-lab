@@ -1,0 +1,21 @@
+- name: Install basic tools
+  apt:
+    name:
+      - curl
+      - jq
+      - unzip
+    state: present
+    update_cache: yes
+
+- name: Install Helm
+  shell: |
+    curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+  args:
+    executable: /bin/bash
+
+- name: Install istioctl
+  shell: |
+    curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.23.1 sh -
+    mv istio-1.23.1/bin/istioctl /usr/local/bin/
+  args:
+    executable: /bin/bash

@@ -1,0 +1,6 @@
+- name: Local environment setup for GKE Istio Canary Lab
+  hosts: local
+  become: yes
+
+  roles:
+    - preconfig

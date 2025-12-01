@@ -1,0 +1,39 @@
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: sample-api-dr
+  namespace: canary-demo
+spec:
+  host: sample-api.canary-demo.svc.cluster.local
+  subsets:
+    - name: v1
+      labels:
+        version: v1
+    - name: v2
+      labels:
+        version: v2
+
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-api-vs
+  namespace: istio-system
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - sample-api-gateway
+  http:
+    - match:
+        - uri:
+            prefix: "/"       
+      route:
+        - destination:
+            host: sample-api.canary-demo.svc.cluster.local
+            subset: v1
+          weight: 100
+        - destination:
+            host: sample-api.canary-demo.svc.cluster.local
+            subset: v2
+          weight: 0
