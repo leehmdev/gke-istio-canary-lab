@@ -165,7 +165,7 @@ Then re-run destroy.
 ## ✨ Author
 
 **Hyunmyung (Matthew) Lee**  
-Senior Cloud Infrastructure / SRE Engineer  
+Senior Cloud Infrastructure Engineer
 GCP Infrastructure Support (GKE / Compute / Networking)
 
 GitHub: https://github.com/leehmdev  
@@ -175,5 +175,7 @@ Portfolio: https://doabada.com
 
 ## 📄 License
 
-MIT License
+This project is intended for educational and portfolio use.
+
+
 
