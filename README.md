@@ -1,4 +1,4 @@
-# 🚀 GKE Istio Canary Deployment Lab
+## 🚀 GKE Istio Canary Deployment Lab
 
 End-to-end lab environment demonstrating **GKE + Istio + Canary Deployment** strategies.  
 This project provisions a minimal-cost GKE Standard cluster using **Terraform**, installs required client-side tooling via **Ansible**, and deploys two versions of a sample application to simulate **progressive traffic shifting** (100/0 → 90/10 → 50/50 → 0/100).
@@ -176,3 +176,4 @@ Portfolio: https://doabada.com
 ## 📄 License
 
 MIT License
+
